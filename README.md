@@ -2,7 +2,7 @@
 
 ### 🤖 A Toolbox of Tasker Action Plugins for Android
 
-**A small, focused collection of open-source [Tasker](https://tasker.joaoapps.com/) plugins — pixel colors, QR codes, VPN control, Termux scripting, UDP messaging, and the other half of [AMCustomKeyboard](https://github.com/adiraimaji/AMCustomKeyboard)'s Tasker Automation feature.**
+**A small, focused collection of  [Tasker](https://tasker.joaoapps.com/) plugins — pixel colors, QR codes, VPN control, Termux scripting, UDP messaging, and the other half of [AMCustomKeyboard](https://github.com/adiraimaji/AMCustomKeyboard)'s Tasker Automation feature.**
 
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)](https://github.com/adiraimaji/AMTaskerPluginsReleases)
 [![License](https://img.shields.io/badge/license-GPLv3-blue.svg)](../../blob/main/LICENSE)
