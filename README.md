@@ -47,7 +47,7 @@ The plugins fall into two groups:
 
 | Plugin                          | What it does                                                                  |
 | -------------------------------- | ------------------------------------------------------------------------------ |
-| 🎨 AM Collect Pixel Colors       | Read exact, average, or dominant colors from any image.                       |
+| 🎨 AM Collect Pixel Colors       | Read exact, blended, or top-color lists from any image.                       |
 | 🔳 AM Create QR                  | Turn text, links, or Tasker variables into a saved QR image.                  |
 | 🔍 AM Decode QR                  | Read an existing QR image and return its decoded text.                        |
 | 🧮 AM Data Processor             | Read or write one exact value inside JSON or array data using a simple path.  |
@@ -61,7 +61,7 @@ The plugins fall into two groups:
 
 ## 🎨 AM Collect Pixel Colors
 
-Samples one pixel, a rectangular region, or a batch of either from an image, returning exact, average, or dominant color values — useful for reading colors off screenshots, photos, or generated images inside an automation.
+Samples one pixel, a rectangular region, or a batch of either from an image, returning exact, blended, or top-color-list values — useful for reading colors off screenshots, photos, or generated images inside an automation.
 
 ---
 
