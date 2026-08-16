@@ -2,7 +2,7 @@
 
 ### 🤖 A Toolbox of Tasker Action Plugins for Android
 
-**A small, focused collection of  [Tasker](https://tasker.joaoapps.com/) plugins — pixel colors, QR codes, VPN control, Termux scripting, UDP messaging, and the other half of [AMCustomKeyboard](https://github.com/adiraimaji/AMCustomKeyboard)'s Tasker Automation feature.**
+**A small, focused collection of  [Tasker](https://tasker.joaoapps.com/) plugins — pixel colors, QR codes, VPN control, regex, Termux scripting, UDP messaging, and the other half of [AMCustomKeyboard](https://github.com/adiraimaji/AMCustomKeyboard)'s Tasker Automation feature.**
 
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)](https://github.com/adiraimaji/AMTaskerPluginsReleases)
 [![License](https://img.shields.io/badge/license-GPLv3-blue.svg)](../../blob/main/LICENSE)
@@ -23,12 +23,13 @@ Grab the newest build from the **[AMTaskerPluginsReleases](https://github.com/ad
 5. [AM Decode QR](#-am-decode-qr)
 6. [AM Data Processor](#-am-data-processor)
 7. [AM OpenVPN](#-am-openvpn)
-8. [AM Termux](#-am-termux)
-9. [AM UDP Client](#-am-udp-client)
-10. [AM Custom Keyboard Return](#-am-custom-keyboard-return)
-11. [AM Open With](#-am-open-with)
-12. [Permissions & Why They Exist](#permissions--why-they-exist)
-13. [In-App Guides](#in-app-guides)
+8. [AM RegEx](#-am-regex)
+9. [AM Termux](#-am-termux)
+10. [AM UDP Client](#-am-udp-client)
+11. [AM Custom Keyboard Return](#-am-custom-keyboard-return)
+12. [AM Open With](#-am-open-with)
+13. [Permissions & Why They Exist](#permissions--why-they-exist)
+14. [In-App Guides](#in-app-guides)
 
 ---
 
@@ -38,7 +39,7 @@ AM Tasker Plugins is a single app that registers as several independent **Tasker
 
 The plugins fall into two groups:
 
-- **Standalone utilities** — pixel color sampling, QR generation/decoding, JSON/array data editing, OpenVPN control, Termux scripting, and raw UDP messaging. Useful in any Tasker profile, with no dependency on anything else.
+- **Standalone utilities** — pixel color sampling, QR generation/decoding, JSON/array data editing, regex find/replace, OpenVPN control, Termux scripting, and raw UDP messaging. Useful in any Tasker profile, with no dependency on anything else.
 - **AM Custom Keyboard integration** — `AM Custom Keyboard Return` is the second half of the [Tasker Automation](https://github.com/adiraimaji/AMCustomKeyboard#tasker-automation) feature in AMCustomKeyboard: a task triggered from the keyboard finishes by calling this plugin to send its result back and have it inserted into the field the user was typing in.
 
 ---
@@ -52,6 +53,7 @@ The plugins fall into two groups:
 | 🔍 AM Decode QR                  | Read an existing QR image and return its decoded text.                        |
 | 🧮 AM Data Processor             | Read or write one exact value inside JSON or array data using a simple path.  |
 | 🔒 AM OpenVPN                    | Start, pause, resume, or stop an OpenVPN for Android profile from Tasker.     |
+| 🔎 AM RegEx                      | Find, extract, or replace text with full Java/PCRE-style regex.               |
 | 💻 AM Termux                     | Run a Bash / Python / Node / Ruby / PHP script inside Termux from Tasker.     |
 | 📡 AM UDP Client                 | Send a UDP packet to any address, with optional response listening.          |
 | ↩️ AM Custom Keyboard Return     | Sends typed text (and a request id) back to AM Custom Keyboard as a broadcast.|
@@ -86,6 +88,14 @@ Parses `Data` as JSON (an object or array) or a plain Tasker-array-flattened val
 ## 🔒 AM OpenVPN
 
 Controls the community **OpenVPN for Android** app (`de.blinkt.openvpn`) directly from a task — start, pause, resume, or stop a saved profile, so VPN state can be tied into a larger automation instead of toggled by hand.
+
+---
+
+## 🔎 AM RegEx
+
+Runs a full Java/PCRE-style regular expression — groups, named groups, alternation, character classes, lookahead/lookbehind, backreferences, and more — against any text, so a task can find, extract, or replace matches without hand-rolling string parsing.
+
+Every run always reports whether the pattern matched at all and, if it has capture groups, every group's captured value from every match (keyed by both number and name). The chosen **Operation** then decides the one extra output: the full list of matches, just the first or last match, or the result of a replace — with Perl-style `\U`/`\L`/`\E`/`\u`/`\l` case conversion and `$1`/`${name}`/`\1`-style backreferences supported in replacements.
 
 ---
 
@@ -131,6 +141,8 @@ The app only declares what specific plugins actually need:
 | `android.permission.POST_NOTIFICATIONS`         | AM Termux                                | Shows one ongoing notification per named session, so active sessions (and their held variables) stay visible and swipe-to-end-and-clean-up works. |
 | `android.permission.READ_MEDIA_IMAGES`          | AM Collect Pixel Colors, AM Decode QR    | Lets those plugins open photos, screenshots, and saved QR images — the modern, scoped replacement for broad storage access on Android 13+, image-only. |
 | `android.permission.INTERNET`                   | AM UDP Client                            | Android requires this for any socket networking, even purely local Wi-Fi traffic.        |
+
+AM RegEx, AM Create QR, AM Data Processor, AM OpenVPN, AM Custom Keyboard Return, and AM Open With need no special permissions beyond what's already covered above.
 
 The main screen's **Why These Permissions?** card shows this same breakdown in-app, and a **Open App Permissions** menu entry jumps straight to system settings to grant or review them.
 
