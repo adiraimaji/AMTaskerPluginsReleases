@@ -53,7 +53,7 @@ The plugins fall into two groups:
 | 🔍 AM Decode QR                  | Read an existing QR image and return its decoded text.                        |
 | 🧮 AM Data Processor             | Read or write one exact value inside JSON or array data using a simple path.  |
 | 🔒 AM OpenVPN                    | Start, pause, resume, or stop an OpenVPN for Android profile from Tasker.     |
-| 🔎 AM RegEx                      | Find, extract, or replace text with full Java/PCRE-style regex.               |
+| 🔎 AM RegEx                      | Find, extract, or replace text with full Java/PCRE-style regex — now with optional file-based input/output for large text. |
 | 💻 AM Termux                     | Run a Bash / Python / Node / Ruby / PHP script inside Termux from Tasker.     |
 | 📡 AM UDP Client                 | Send a UDP packet to any address, with optional response listening.          |
 | ↩️ AM Custom Keyboard Return     | Sends typed text (and a request id) back to AM Custom Keyboard as a broadcast.|
@@ -96,6 +96,8 @@ Controls the community **OpenVPN for Android** app (`de.blinkt.openvpn`) directl
 Runs a full Java/PCRE-style regular expression — groups, named groups, alternation, character classes, lookahead/lookbehind, backreferences, and more — against any text, so a task can find, extract, or replace matches without hand-rolling string parsing.
 
 Every run always reports whether the pattern matched at all and, if it has capture groups, every group's captured value from every match (keyed by both number and name). The chosen **Operation** then decides the one extra output: the full list of matches, just the first or last match, or the result of a replace — with Perl-style `\U`/`\L`/`\E`/`\u`/`\l` case conversion and `$1`/`${name}`/`\1`-style backreferences supported in replacements.
+
+**New in v1.0.2 — large text support:** a **File Path** switch on the Input Text field lets Input Text point at a file on disk instead of holding the data itself, and an **Output File** field writes the result there as JSON instead of returning it via variables. Both exist to keep large data out of Android's ~1MB limit on what a plugin action can exchange with Tasker in one go, and both are entirely optional — leave them alone and the plugin behaves exactly as before. Turning File Path on, or using Output File, prompts for the "All files access" permission the moment it's actually needed.
 
 ---
 
@@ -140,9 +142,10 @@ The app only declares what specific plugins actually need:
 | `com.termux.permission.RUN_COMMAND`             | AM Termux                                | Required by Termux itself for any app that wants to trigger `RunCommandService` — without it, AM Termux tasks can't launch. |
 | `android.permission.POST_NOTIFICATIONS`         | AM Termux                                | Shows one ongoing notification per named session, so active sessions (and their held variables) stay visible and swipe-to-end-and-clean-up works. |
 | `android.permission.READ_MEDIA_IMAGES`          | AM Collect Pixel Colors, AM Decode QR    | Lets those plugins open photos, screenshots, and saved QR images — the modern, scoped replacement for broad storage access on Android 13+, image-only. |
+| `android.permission.MANAGE_EXTERNAL_STORAGE`    | AM RegEx (optional)                      | Backs the optional File Path / Output File fields, letting AM RegEx read or write a file directly from disk instead of passing the data through Tasker as a normal variable — the whole point being to avoid Android's ~1MB limit on data exchanged with a plugin. Only requested the moment you actually turn File Path on or use Output File in the editor, never automatically. |
 | `android.permission.INTERNET`                   | AM UDP Client                            | Android requires this for any socket networking, even purely local Wi-Fi traffic.        |
 
-AM RegEx, AM Create QR, AM Data Processor, AM OpenVPN, AM Custom Keyboard Return, and AM Open With need no special permissions beyond what's already covered above.
+AM Create QR, AM Data Processor, AM OpenVPN, AM Custom Keyboard Return, and AM Open With need no special permissions beyond what's already covered above. AM RegEx needs none either for normal use — the storage permission only comes into play if you turn on its optional File Path or Output File fields for handling very large text.
 
 The main screen's **Why These Permissions?** card shows this same breakdown in-app, and a **Open App Permissions** menu entry jumps straight to system settings to grant or review them.
 
